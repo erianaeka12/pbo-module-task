@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+
+// Kelas Induk
+class Kendaraan
+{
+    public string Nama { get; set; }
+    public int Kecepatan { get; set; }
+
+    public Kendaraan(string nama, int kecepatan)
+    {
+        Nama = nama;
+        Kecepatan = kecepatan;
+    }
+
+    public virtual void Bergerak()
+    {
+        Console.WriteLine($"{Nama} sedang bergerak dengan kecepatan {Kecepatan} km/jam");
+    }
+
+    public void InfoKendaraan()
+    {
+        Console.WriteLine($"Nama: {Nama}, Kecepatan: {Kecepatan} km/jam");
+    }
+}
+
+// Turunan Darat
+class Darat : Kendaraan
+{
+    public int JumlahRoda { get; set; }
+
+    public Darat(string nama, int kecepatan, int roda)
+        : base(nama, kecepatan)
+    {
+        JumlahRoda = roda;
+    }
+
+    public void HitungRoda()
+    {
+        Console.WriteLine($"Jumlah roda: {JumlahRoda}");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} bergerak di darat dengan {JumlahRoda} roda");
+    }
+}
+
+// Turunan Air
+class Air : Kendaraan
+{
+    public string JenisAir { get; set; }
+
+    public Air(string nama, int kecepatan, string jenisAir)
+        : base(nama, kecepatan)
+    {
+        JenisAir = jenisAir;
+    }
+
+    public void CekKondisiAir()
+    {
+        Console.WriteLine($"Berada di air: {JenisAir}");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} bergerak di air ({JenisAir})");
+    }
+}
+
+// Mobil
+class Mobil : Darat
+{
+    public Mobil(string nama, int kecepatan, int roda)
+        : base(nama, kecepatan, roda) { }
+
+    public void Klakson()
+    {
+        Console.WriteLine($"{Nama}: TIN TIN!");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} melaju di jalan raya");
+    }
+}
+
+// Motor
+class Motor : Darat
+{
+    public Motor(string nama, int kecepatan, int roda)
+        : base(nama, kecepatan, roda) { }
+
+    public void GasPol()
+    {
+        Console.WriteLine($"{Nama}: NGEENGGG!!");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} ngebut di jalan");
+    }
+}
+
+// Kapal
+class Kapal : Air
+{
+    public Kapal(string nama, int kecepatan, string jenisAir)
+        : base(nama, kecepatan, jenisAir) { }
+
+    public void Berlayar()
+    {
+        Console.WriteLine($"{Nama} sedang berlayar");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} berlayar di laut");
+    }
+}
+
+// Perahu
+class Perahu : Air
+{
+    public Perahu(string nama, int kecepatan, string jenisAir)
+        : base(nama, kecepatan, jenisAir) { }
+
+    public void Dayung()
+    {
+        Console.WriteLine($"{Nama} sedang didayung");
+    }
+
+    public override void Bergerak()
+    {
+        Console.WriteLine($"{Nama} bergerak pelan di air");
+    }
+}
+
+// Garasi
+class Garasi
+{
+    private List<Kendaraan> daftar = new List<Kendaraan>();
+
+    public void TambahKendaraan(Kendaraan k)
+    {
+        daftar.Add(k);
+    }
+
+    public void DaftarKendaraan()
+    {
+        foreach (var k in daftar)
+        {
+            k.InfoKendaraan();
+            k.Bergerak(); 
+            Console.WriteLine();
+        }
+    }
+}
+
+// Main Program
+class Program
+{
+    static void Main(string[] args)
+    {
+        Garasi garasi = new Garasi();
+
+        Mobil mobil = new Mobil("Avanza", 120, 4);
+        Motor motor = new Motor("Vario", 100, 2);
+        Kapal kapal = new Kapal("Titanic", 80, "Laut");
+        Perahu perahu = new Perahu("Perahu Nelayan", 20, "Sungai");
+
+        garasi.TambahKendaraan(mobil);
+        garasi.TambahKendaraan(motor);
+        garasi.TambahKendaraan(kapal);
+        garasi.TambahKendaraan(perahu);
+
+        Console.WriteLine("=== DAFTAR KENDARAAN ===");
+        garasi.DaftarKendaraan();
+
+        Console.WriteLine("=== METHOD ===");
+        mobil.Klakson();
+        motor.GasPol();
+        kapal.Berlayar();
+        perahu.Dayung();
+
+        Console.WriteLine("=== POLYMORPHISM ===");
+        Kendaraan k = new Motor("Beat", 90, 2);
+        k.Bergerak(); 
+    }
+}
